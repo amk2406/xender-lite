@@ -8,3 +8,8 @@ script/socket
 .git
 modules/license.json
 dist
+
+# exclusive for new branch, incase
+
+.exclude
+.temp 

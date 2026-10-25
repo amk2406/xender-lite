@@ -17,15 +17,25 @@ const copyfolders = [
     'README.md',
 ]
 
-console.log('Running compilling command', command)
-child_process.exec(command, (err, output) =>{
+console.log('Running compilling command', '"'+ command+'"')
+child_process.exec(command, async (err, output) =>{
     if (err) {
         console.log('[PKG ERR] fail to compile app error:', err)
         setTimeout(() => {process.exit(1)}, 1200);
         return
     }
     console.log(output, '\n')
-    console.log('[PKG] Compilling successfull at '+savepath+' dir.\n')
+    console.log('[PKG] Compilling successfull at "'+savepath+'" directory.\n')
+    console.log('[APP] Renaming the .exe to app.\n')
+    try {
+        fs.renameSync(path.resolve(savepath, 'Xender Lite.exe'), path.resolve(savepath, 'app.exe'))
+    } catch (error) {
+        console.log('[APP ERR] fail to rename to app.exe, err:', error.message, '\n')
+        console.log('[APP] existing in 1s')
+        setTimeout(() => {
+            process.exit(1)
+        }, 1000);
+    }
     console.log('[COPY] Copying neccesary file to '+ savepath+'\n')
     copyfolders.forEach(async file =>{
         fs.ensureDirSync(savepath)
@@ -38,6 +48,36 @@ child_process.exec(command, (err, output) =>{
         }
             
     })
+    /**
+     * if you want a full no terminal display even for a flash
+     * add an exe warapper using cmd or powershel or even (c or cpp)
+     * for full non terminal display
+     * in my case i am using cmd with bat-to-exe converter.
+     */
+    const startcmdscript = `
+                
+        @echo off
+        setlocal
+
+        title Xender Lite Launcher
+
+        :: Get the directory where this launcher is located
+        set "APP_DIR=%~dp0"
+        set "APP_EXE=%APP_DIR%app.exe"
+
+        :: Check whether app.exe exists
+        if exist "%APP_EXE%" (
+            "" "%APP_EXE%"
+            exit /b 0
+        )
+
+        :: Show an error dialog using PowerShell
+        powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
+        "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('The application file app.exe was not found. '\n'nPlease reinstall the application or restore the missing file.', 'Application Error', [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)"
+
+        exit /b 1
+    `;
+    fs.writeFileSync(path.resolve(savepath, 'Xender Lite.cmd'), startcmdscript)
     console.log('\nCompilling finish, closing in 3s')
     setTimeout(() => {
         process.exit(0)

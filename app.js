@@ -44,7 +44,7 @@ fs.ensureDirSync(logpath); fs.ensureDirSync(chunkpath);
 // Little helpers
 const loger = new Logger({
   path: logpath,                 // where to store log files
-  showConsole: false,
+  showConsole: true,
   maxFileSize: 200 * 1024,
 })
 
@@ -75,9 +75,9 @@ const win = new WebView({
   width: 1200,
   height: 700,
   minWidth: 800,
-  windowsHide: true,
+  windowsHide: false,
   devTools: false,
-  backgroundColor: setting.theme === 'light' ? '#eee8e8' : setting.theme === 'dark' ? '#070707' : '#f0e8e8',
+  backgroundColor: setting.theme === 'light' ? '#f1f1f1' : setting.theme === 'dark' ? '#070707' : '#f0f0f0',
   userDataFolder: webviewdata
 });
  
@@ -388,33 +388,43 @@ apphttp.listen(port, async (err)=>{
                 err('[QRCODE] Fail to create qrcode for link ', err.message);return 'about:blank'
             })
         }
-
+        lanhttp.on('error', (err) =>{
+            errlog('[LAN HTTP] server error in error event:', err.message, err.stack)
+            if (err.name && err.name === 'EACCES' ) {
+                win.dialog.error('Unespected permission error, try running as administrator', 'Xender Lite');
+            }
+        })
         const startLanapp = async (ip = ipaddress, socket) =>{
             ipaddress = network.getLocalIP()
             if (!lanhttp.listening){
                 ipaddress = network.getLocalIP()
                 if (await wifi.isConnected() && ip) {
-                    lanhttp.listen(config.ports.lanport, ip, async (err) =>{
-                        if (err) {
-                            if (err.code === 'EADDRINUSE') {
-                                errlog('[LAN APP] Error starting local app http ', err.message)
+                    try {
+                        lanhttp.listen(config.ports.lanport, ip, async (err) =>{
+                            if (err  || !err) {
+                                if (err.code === 'EADDRINUSE') {
+                                    errlog('[LAN APP] Error starting local app http ', err.message)
+                                }
+                                win.dialog.error('fail to start web server code:', err.code, 'xender lite')
+                                errlog('[LAN APP] fail to start lan app')
                             }
-                            errlog('[LAN APP] fail to start lan app')
-                        }
-                        log('[LAN APP] lan start on port', `http://${lanhttp.address().address}:${lanhttp.address().port}`)
-                        if (!isspawn) {
-                            isspawn = true
-                            child_process.exec(`start http://${lanhttp.address().address}:${lanhttp.address().port}`)
-                        }
-                        if (socket) {
-                            const qr = await getQrcode(`http://${lanhttp.address().address}:${lanhttp.address().port}`)
-                            const lanlink = `http://${lanhttp.address().address}:${lanhttp.address().port}`
-                            socket.broadcast.emit('web-server-started', { link: lanlink, qr: qr })
-                            socket.emit('web-server-started', { link: lanlink, qr: qr })
-                            socket.emit('qrcode', qr)
-                            socket.broadcast.emit('qrcode', qr)
-                        }
-                    })
+                            log('[LAN APP] lan start on port', `http://${lanhttp.address().address}:${lanhttp.address().port}`)
+                            if (!isspawn) {
+                                isspawn = true
+                                child_process.exec(`start http://${lanhttp.address().address}:${lanhttp.address().port}`)
+                            }
+                            if (socket) {
+                                const qr = await getQrcode(`http://${lanhttp.address().address}:${lanhttp.address().port}`)
+                                const lanlink = `http://${lanhttp.address().address}:${lanhttp.address().port}`
+                                socket.broadcast.emit('web-server-started', { link: lanlink, qr: qr })
+                                socket.emit('web-server-started', { link: lanlink, qr: qr })
+                                socket.emit('qrcode', qr)
+                                socket.broadcast.emit('qrcode', qr)
+                            }
+                        })
+                    } catch (error) {
+                        console.log(error)
+                    }
                 } else {
                     try {
                         win.dialog.warning('You are not connected to a WIFI network, Connect and try again', 'Xender Lite')
@@ -739,9 +749,6 @@ apphttp.listen(port, async (err)=>{
                 next(error)
             }
         })
-        win.on('closed', () =>{
-            process.exit(0)
-        })
         fs.ensureDirSync(chunkpath)
         const upload = multer({ dest: chunkpath });
         // ========== RESUMABLE UPLOAD ==========
@@ -901,6 +908,13 @@ apphttp.listen(port, async (err)=>{
         errlog('[APP ROUTE] An error Occur Stack: ', error.stack)
     }
 })
-process.on('exit', (code)=>{ win.close()});
+process.on('exit', async (code)=>{ 
+    if ((code === 1 || code === '1') && win.isDestroyed() === false ) {
+        await win.dialog.error('Unespected Error. close with code 0x01', 'Xender Lite')
+       setTimeout(() => {
+            win.close()
+        }, 790);
+    }
+});
 const procode = ['unhandledRejection', 'uncaughtException', 'rejectionHandled'];
 procode.forEach(code => {process.on(code, (err) =>{})});

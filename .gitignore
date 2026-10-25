@@ -8,8 +8,9 @@ script/socket
 .git
 modules/license.json
 dist
+start.bat
+
 
 # exclusive for new branch, incase
-
 .exclude
 .temp 

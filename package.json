@@ -62,6 +62,7 @@
     "node-logger": "github:amk2406/node-logger",
     "node-wifi-plus": "^1.0.0",
     "qrcode": "^1.5.4",
+    "rcedit": "^5.0.2",
     "serve-index": "^1.9.2",
     "socket.io": "^4.8.3",
     "webview-node": "^0.1.0"

@@ -1,3 +1,4 @@
+process.title = 'Xender Lite Runtime'
 const os = require('os');
 const fs = require('fs-extra');
 const http = require('http');
@@ -44,7 +45,7 @@ fs.ensureDirSync(logpath); fs.ensureDirSync(chunkpath);
 // Little helpers
 const loger = new Logger({
   path: logpath,                 // where to store log files
-  showConsole: true,
+  showConsole: false,
   maxFileSize: 200 * 1024,
 })
 
@@ -342,6 +343,7 @@ const port = config.ports.default
 apphttp.listen(port, async (err)=>{
     if (err) {
         if (err.code === 'EADDRINUSE') {
+            dialo.error(`Fail to start Xender Lite, ERROR: ${err.code || '10Rx0017D2'}, Xender Lite configure port is in use `, 'Xender Lite')
             setTimeout(() => {
                 process.exit(1)
             }, 80);
@@ -699,7 +701,6 @@ apphttp.listen(port, async (err)=>{
 
         })
 
-        win.show() 
         win.on('close', async (event) =>{
             if (isontranfer) {
                 await win.dialog.confirm(
@@ -714,10 +715,10 @@ apphttp.listen(port, async (err)=>{
                 })
                 setTimeout(() => {
                     event.preventDefault()
-                }, 1100);
+                }, 1000);
             } else{
-                win.close()
-                process.exit(0)
+                win.close() 
+                process.exit(0)    
             }
         })
         if(!setting.hideOnWeb){
@@ -903,7 +904,7 @@ apphttp.listen(port, async (err)=>{
                 return res.status(500).send('')
             }
         })
-
+        win.show() 
     } catch (error) {
         errlog('[APP ROUTE] An error Occur Stack: ', error.stack)
     }

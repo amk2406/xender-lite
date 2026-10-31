@@ -12,5 +12,5 @@ start.bat
 
 
 # exclusive for new branch, incase
-.exclude
-.temp 
+.exclude/
+.temp/

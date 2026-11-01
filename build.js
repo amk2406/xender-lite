@@ -50,13 +50,12 @@ child_process.exec(command, async (err, output) =>{
         }
             
     }
+    /**
     await rcedit(path.resolve(savepath, runtimename), {
     'icon': 'res/icon.ico',
     'file-version': '2.0.0',
     'version-string': {
-      Comments: 'Xender Lite JavaScript Runtime',
-      FileVersion: '2.0.0',
-      ProductVersion: '2.0.0',
+      CompanyName: '',
       FileDescription: 'Xender Lite - A fast file sharing app between devices on the same network.',
       InternalFilename: 'Xender Lite Runtime',
       OriginalFilename: 'Xender Lite Runtime',
@@ -71,6 +70,7 @@ child_process.exec(command, async (err, output) =>{
         console.log('[RCD] app data updated sucessfully. \n');
     }
     });
+    */
     /**
      * using rcedit
      */
@@ -103,7 +103,7 @@ child_process.exec(command, async (err, output) =>{
 
         exit /b 1
     `;
-    fs.writeFileSync(path.resolve(savepath, 'Xender Lite.cmd'), startcmdscript)
+    fs.writeFileSync(path.resolve(savepath, 'Xender Lite.bat'), startcmdscript)
     console.log('\nCompilling finish, closing in 3s')
     setTimeout(() => {
         process.exit(0)

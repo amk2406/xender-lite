@@ -2,7 +2,7 @@
   "name": "Xender Lite",
   "version": "2.0.0",
   "description": "Lightweight local and LAN file-sharing application for Windows",
-  "main": "app.js",
+  "main": "src/app.js",
   "bin": "app.js",
   "icon": "res/icon.ico",
   "scripts": {

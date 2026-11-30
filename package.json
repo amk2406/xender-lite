@@ -6,10 +6,10 @@
   "bin": "app.js",
   "icon": "res/icon.ico",
   "scripts": {
-    "start": "node app.js",
-    "dev": "node --watch app.js",
-    "test": "node --watch app.js",
-    "build": "node build.js"
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "test": "node --watch src/app.js",
+    "build": "node src/build.js"
   },
   "keywords": [
     "xender",

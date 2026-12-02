@@ -1,15 +1,16 @@
 {
   "name": "Xender Lite",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Lightweight local and LAN file-sharing application for Windows",
   "main": "src/app.js",
-  "bin": "app.js",
+  "bin": "src/cli/bin.js",
   "icon": "res/icon.ico",
   "scripts": {
     "start": "node src/app.js",
     "dev": "node --watch src/app.js",
     "test": "node --watch src/app.js",
-    "build": "node src/build.js"
+    "build": "node src/build.js",
+    "run:bin:test": "node --watch src/cli/bin.js"
   },
   "keywords": [
     "xender",
@@ -52,6 +53,7 @@
   "dependencies": {
     "cache": "github:amk2406/cache",
     "chokidar": "^5.0.0",
+    "ejs": "^7.0.2",
     "express": "^5.2.1",
     "file-json-db": "^1.4.0",
     "fs-extra": "^11.4.1",

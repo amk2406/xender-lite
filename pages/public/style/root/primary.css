@@ -1,0 +1,853 @@
+
+/* =========================================
+   XENDER LITE — LIGHT THEME
+========================================= */
+
+:root,
+[data-theme="light"] {
+
+  color-scheme: light;
+
+  /* -------------------------------------
+     BRAND COLORS
+  ------------------------------------- */
+
+  --primary-color: #3098F8;
+  --primary-hover-color: #1878F8;
+  --primary-active-color: #1268DC;
+  --primary-light-color: #E8F3FF;
+  --primary-dark-color: #0755B5;
+
+  --secondary-color: #A060F8;
+  --secondary-hover-color: #8745E0;
+  --secondary-active-color: #7136C5;
+  --secondary-light-color: #F3EAFE;
+  --secondary-dark-color: #6726B5;
+
+  --accent-color: #A060F8;
+  --accent-hover-color: #8745E0;
+  --accent-light-color: #F3EAFE;
+  --accent-dark-color: #6726B5;
+
+  --tertiary-color: #38BDF8;
+  --highlight-color: #E8F3FF;
+  --brand-color: var(--primary-color);
+
+  /* -------------------------------------
+     BACKGROUNDS
+  ------------------------------------- */
+
+  --bg-color: #F8FAFD;
+  --bg-primary-color: #FFFFFF;
+  --bg-secondary-color: #F8FAFD;
+  --bg-tertiary-color: #F1F5FA;
+
+  --bg-muted-color: #F4F6FA;
+  --bg-subtle-color: #FAFBFD;
+  --bg-hover-color: #F1F5F9;
+  --bg-active-color: #E8F3FF;
+
+  --bg-overlay-color: rgba(16, 26, 56, 0.35);
+  --bg-backdrop-color: rgba(16, 26, 56, 0.55);
+  --bg-inverse-color: #101A38;
+  --bg-disabled-color: #F1F3F7;
+
+  /* -------------------------------------
+     CARDS
+  ------------------------------------- */
+
+  --card-color: #FFFFFF;
+  --card-bg-color: #FFFFFF;
+  --card-hover-color: #FAFCFF;
+  --card-active-color: #F1F7FF;
+  --card-border-color: #E8EDF5;
+  --card-shadow-color: rgba(16, 26, 56, 0.06);
+
+  /* -------------------------------------
+     SURFACES
+  ------------------------------------- */
+
+  --surface-color: #FFFFFF;
+  --surface-primary-color: #FFFFFF;
+  --surface-secondary-color: #F8FAFD;
+  --surface-tertiary-color: #F1F5FA;
+  --surface-hover-color: #F4F7FB;
+  --surface-active-color: #E8F3FF;
+  --surface-disabled-color: #F1F3F7;
+  --surface-inverse-color: #101A38;
+  --surface-elevated-color: #FFFFFF;
+
+  /* -------------------------------------
+     TEXT COLORS
+  ------------------------------------- */
+
+  --text-color: #26334D;
+  --text-primary-color: #101A38;
+  --text-secondary-color: #52617A;
+  --text-tertiary-color: #75829A;
+  --text-muted-color: #929DB0;
+  --text-subtle-color: #B5BECC;
+  --text-disabled-color: #AAB3C1;
+  --text-placeholder-color: #9BA6B8;
+
+  --text-inverse-color: #FFFFFF;
+  --text-light-color: #F8FAFD;
+  --text-dark-color: #101A38;
+
+  --text-link-color: #1878F8;
+  --text-link-hover-color: #0755B5;
+  --text-highlight-color: #7136C5;
+  --text-selection-color: #D9EAFF;
+
+  /* -------------------------------------
+     BORDERS & OUTLINES
+  ------------------------------------- */
+
+  --border-color: #E5EAF2;
+  --border-primary-color: #D7DFEA;
+  --border-secondary-color: #E8EDF5;
+  --border-muted-color: #F1F3F7;
+  --border-strong-color: #BAC5D5;
+  --border-light-color: #F5F7FA;
+  --border-dark-color: #52617A;
+
+  --border-hover-color: #BAC9DD;
+  --border-focus-color: #3098F8;
+  --border-active-color: #1878F8;
+  --border-disabled-color: #E8EDF5;
+
+  --outline-color: #3098F8;
+  --divider-color: #E8EDF5;
+  --separator-color: #E8EDF5;
+
+  /* -------------------------------------
+     STATUS COLORS
+  ------------------------------------- */
+
+  /* Success */
+  --success-color: #16A36A;
+  --success-bg-color: #E8F8F0;
+  --success-border-color: #A7E5C5;
+  --success-text-color: #087344;
+
+  /* Warning */
+  --warning-color: #D99016;
+  --warning-bg-color: #FFF6E5;
+  --warning-border-color: #F4D69B;
+  --warning-text-color: #95600A;
+
+  /* Danger */
+  --danger-color: #DC4655;
+  --danger-bg-color: #FFF0F1;
+  --danger-border-color: #F4B7BD;
+  --danger-text-color: #B42332;
+
+  /* Error aliases */
+  --error-color: var(--danger-color);
+  --error-bg-color: var(--danger-bg-color);
+  --error-border-color: var(--danger-border-color);
+  --error-text-color: var(--danger-text-color);
+
+  /* Information */
+  --info-color: #3098F8;
+  --info-bg-color: #EAF4FF;
+  --info-border-color: #B6DAFF;
+  --info-text-color: #1268C5;
+
+  /* -------------------------------------
+     BUTTONS
+  ------------------------------------- */
+
+  --button-bg-color: var(--primary-color);
+  --button-text-color: #FFFFFF;
+  --button-hover-bg-color: var(--primary-hover-color);
+  --button-active-bg-color: var(--primary-active-color);
+  --button-disabled-bg-color: #DCE3ED;
+  --button-disabled-text-color: #929DB0;
+
+  --button-secondary-bg-color: #F0E8FE;
+  --button-secondary-text-color: #7136C5;
+  --button-secondary-hover-bg-color: #E8D9FD;
+
+  --button-outline-bg-color: transparent;
+  --button-outline-text-color: var(--primary-color);
+  --button-outline-border-color: var(--primary-color);
+
+  /* -------------------------------------
+     INPUTS & FORMS
+  ------------------------------------- */
+
+  --input-bg-color: #FFFFFF;
+  --input-text-color: #26334D;
+  --input-placeholder-color: #9BA6B8;
+  --input-border-color: #DCE3ED;
+  --input-hover-border-color: #BAC9DD;
+  --input-focus-border-color: #3098F8;
+  --input-disabled-bg-color: #F1F3F7;
+
+  --checkbox-bg-color: #FFFFFF;
+  --checkbox-border-color: #C7D1E0;
+  --checkbox-checked-bg-color: #3098F8;
+  --checkbox-checked-color: #FFFFFF;
+
+  --radio-color: #3098F8;
+  --switch-bg-color: #DCE3ED;
+  --switch-active-bg-color: #3098F8;
+
+  --selection-bg-color: #D9EAFF;
+  --selection-text-color: #0755B5;
+
+  --focus-color: #3098F8;
+  --focus-ring-color: rgba(48, 152, 248, 0.22);
+
+  /* -------------------------------------
+     NAVIGATION
+  ------------------------------------- */
+
+  --navbar-bg-color: #FFFFFF;
+  --navbar-text-color: #26334D;
+  --navbar-border-color: #E8EDF5;
+
+  --sidebar-bg-color: #FFFFFF;
+  --sidebar-text-color: #52617A;
+  --sidebar-muted-color: #929DB0;
+  --sidebar-border-color: #E8EDF5;
+
+  --sidebar-item-hover-color: #F3F7FC;
+  --sidebar-item-active-bg-color: #EAF4FF;
+  --sidebar-item-active-color: #1878F8;
+
+  --menu-bg-color: #FFFFFF;
+  --menu-text-color: #26334D;
+  --menu-hover-color: #F3F7FC;
+
+  --dropdown-bg-color: #FFFFFF;
+  --dropdown-border-color: #E5EAF2;
+  --dropdown-hover-color: #F4F7FB;
+
+  /* -------------------------------------
+     MODALS & POPOVERS
+  ------------------------------------- */
+
+  --modal-bg-color: #FFFFFF;
+  --modal-text-color: #26334D;
+  --modal-border-color: #E5EAF2;
+  --modal-overlay-color: rgba(16, 26, 56, 0.55);
+
+  --popup-bg-color: #FFFFFF;
+  --popup-border-color: #E5EAF2;
+
+  --tooltip-bg-color: #101A38;
+  --tooltip-text-color: #FFFFFF;
+
+  --popover-bg-color: #FFFFFF;
+  --popover-text-color: #26334D;
+  --popover-border-color: #E5EAF2;
+
+  /* -------------------------------------
+     TABLES & LISTS
+  ------------------------------------- */
+
+  --table-bg-color: #FFFFFF;
+  --table-header-bg-color: #F8FAFD;
+  --table-header-text-color: #52617A;
+  --table-row-bg-color: #FFFFFF;
+  --table-row-hover-color: #F7FAFE;
+  --table-row-active-color: #EAF4FF;
+  --table-border-color: #E8EDF5;
+  --table-text-color: #26334D;
+
+  --list-bg-color: #FFFFFF;
+  --list-hover-color: #F4F7FB;
+  --list-border-color: #E8EDF5;
+
+  --badge-bg-color: #EEF2F8;
+  --badge-text-color: #52617A;
+
+  /* -------------------------------------
+     ICONS & LINKS
+  ------------------------------------- */
+
+  --icon-color: #64748B;
+  --icon-muted-color: #9BA6B8;
+  --icon-hover-color: #26334D;
+  --icon-active-color: #3098F8;
+  --icon-disabled-color: #C7D1E0;
+
+  --link-color: #1878F8;
+  --link-hover-color: #0755B5;
+  --link-visited-color: #8745E0;
+
+  /* -------------------------------------
+     SCROLLBAR
+  ------------------------------------- */
+
+  --scrollbar-color: #CAD3E0;
+  --scrollbar-hover-color: #AAB8CC;
+  --scrollbar-track-color: #F1F4F8;
+
+  /* -------------------------------------
+     PROGRESS & LOADING
+  ------------------------------------- */
+
+  --progress-bg-color: #E8EDF5;
+  --progress-fill-color: #3098F8;
+
+  --skeleton-bg-color: #E8EDF5;
+  --skeleton-highlight-color: #F8FAFD;
+
+  /* -------------------------------------
+     CODE & HIGHLIGHTS
+  ------------------------------------- */
+
+  --code-bg-color: #F1F5FA;
+  --code-text-color: #26334D;
+
+  --highlight-bg-color: #F3EAFE;
+  --highlight-text-color: #7136C5;
+
+  /* -------------------------------------
+     SHADOWS
+  ------------------------------------- */
+
+  --shadow-color: rgba(16, 26, 56, 0.10);
+  --shadow-sm: 0 1px 3px rgba(16, 26, 56, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 26, 56, 0.08);
+  --shadow-lg: 0 12px 32px rgba(16, 26, 56, 0.12);
+
+  --accent-color: #A060F8;
+  --accent-hover-color: #8745E0;
+  --accent-active-color: #7136C5;
+  --accent-light-color: #F3EAFE;
+  --accent-dark-color: #6726B5;
+  --accent-bg-color: #F3EAFE;
+  --accent-text-color: #7136C5;
+  --accent-border-color: #D9C2FA;
+  --accent-muted-color: #C5A3F5;
+
+
+
+  /* Text decoration */
+  --text-decoration-color: #3098F8;
+  --text-emphasis-color: #A060F8;
+  --text-underline-color: #3098F8;
+  --text-strikethrough-color: #929DB0;
+
+  /* Browser controls */
+  --caret-color: #3098F8;
+  --accent-control-color: #3098F8;
+  --range-track-color: #E5EAF2;
+  --range-thumb-color: #3098F8;
+  --range-active-color: #A060F8;
+
+  /* Additional borders */
+  --ring-color: #3098F8;
+  --ring-offset-color: #FFFFFF;
+  --column-rule-color: #E5EAF2;
+
+  /* Notifications */
+  --notification-bg-color: #FFFFFF;
+  --notification-text-color: #26334D;
+  --notification-border-color: #E5EAF2;
+  --notification-dot-color: #DC4655;
+
+  /* Avatars */
+  --avatar-bg-color: #E8F3FF;
+  --avatar-text-color: #1878F8;
+  --avatar-border-color: #D7DFEA;
+
+  /* File upload */
+  --upload-bg-color: #F8FAFD;
+  --upload-hover-bg-color: #EAF4FF;
+  --upload-border-color: #BAC9DD;
+  --upload-active-border-color: #3098F8;
+
+  /* Charts and graphs */
+  --chart-primary-color: #3098F8;
+  --chart-secondary-color: #A060F8;
+  --chart-tertiary-color: #38BDF8;
+  --chart-success-color: #16A36A;
+  --chart-warning-color: #D99016;
+  --chart-danger-color: #DC4655;
+  --chart-grid-color: #E8EDF5;
+  --chart-label-color: #75829A;
+
+  /* Miscellaneous */
+  --print-color: #101A38;
+  --watermark-color: #929DB0;
+  --placeholder-bg-color: #F1F5FA;
+  --drag-indicator-color: #3098F8;
+  --resize-handle-color: #BAC9DD;
+
+
+
+  /* Primary gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #3098F8 0%,
+    #A060F8 100%
+  );
+
+  --gradient-primary-hover: linear-gradient(
+    135deg,
+    #1878F8 0%,
+    #8745E0 100%
+  );
+
+  /* Accent gradients */
+  --gradient-accent: linear-gradient(
+    135deg,
+    #A060F8 0%,
+    #7136C5 100%
+  );
+
+  /* Background gradients */
+  --gradient-background: linear-gradient(
+    135deg,
+    #F8FAFD 0%,
+    #EEF4FC 100%
+  );
+
+  /* Card gradients */
+  --gradient-card: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F5F8FD 100%
+  );
+
+  /* Soft decorative gradients */
+  --gradient-soft: linear-gradient(
+    135deg,
+    #E8F3FF 0%,
+    #F3EAFE 100%
+  );
+
+  /* Status gradients */
+  --gradient-success: linear-gradient(135deg, #16A36A, #45C995);
+  --gradient-warning: linear-gradient(135deg, #D99016, #F5B94F);
+  --gradient-danger: linear-gradient(135deg, #DC4655, #FF7885);
+  --gradient-info: linear-gradient(135deg, #3098F8, #70B8FF);
+}
+
+/* =========================================
+   XENDER LITE — DARK THEME
+========================================= */
+
+[data-theme="dark"] {
+
+  color-scheme: dark;
+
+  /* -------------------------------------
+     BRAND COLORS
+  ------------------------------------- */
+
+  --primary-color: #4BA6FF;
+  --primary-hover-color: #70B8FF;
+  --primary-active-color: #3098F8;
+  --primary-light-color: #193D64;
+  --primary-dark-color: #A8D5FF;
+
+  --secondary-color: #B184FF;
+  --secondary-hover-color: #C5A3FF;
+  --secondary-active-color: #A060F8;
+  --secondary-light-color: #382456;
+  --secondary-dark-color: #D4BCFF;
+
+  --accent-color: #B184FF;
+  --accent-hover-color: #C5A3FF;
+  --accent-light-color: #382456;
+  --accent-dark-color: #D4BCFF;
+
+  --tertiary-color: #38BDF8;
+  --highlight-color: #26334D;
+  --brand-color: var(--primary-color);
+
+  /* -------------------------------------
+     BACKGROUNDS
+  ------------------------------------- */
+
+  --bg-color: #101A2D;
+  --bg-primary-color: #101A2D;
+  --bg-secondary-color: #15223A;
+  --bg-tertiary-color: #1D2C47;
+
+  --bg-muted-color: #17243B;
+  --bg-subtle-color: #132039;
+  --bg-hover-color: #20314E;
+  --bg-active-color: #1D3658;
+
+  --bg-overlay-color: rgba(0, 0, 0, 0.55);
+  --bg-backdrop-color: rgba(0, 0, 0, 0.72);
+  --bg-inverse-color: #F8FAFD;
+  --bg-disabled-color: #202E45;
+
+  /* -------------------------------------
+     CARDS
+  ------------------------------------- */
+
+  --card-color: #17243B;
+  --card-bg-color: #17243B;
+  --card-hover-color: #1B2B46;
+  --card-active-color: #203653;
+  --card-border-color: #283A57;
+  --card-shadow-color: rgba(0, 0, 0, 0.20);
+
+  /* -------------------------------------
+     SURFACES
+  ------------------------------------- */
+
+  --surface-color: #17243B;
+  --surface-primary-color: #17243B;
+  --surface-secondary-color: #1D2C47;
+  --surface-tertiary-color: #263852;
+  --surface-hover-color: #20314E;
+  --surface-active-color: #1D3658;
+  --surface-disabled-color: #202E45;
+  --surface-inverse-color: #F8FAFD;
+  --surface-elevated-color: #1B2B46;
+
+  /* -------------------------------------
+     TEXT COLORS
+  ------------------------------------- */
+
+  --text-color: #E1E9F5;
+  --text-primary-color: #F8FAFD;
+  --text-secondary-color: #BCC9DB;
+  --text-tertiary-color: #94A5BD;
+  --text-muted-color: #788BA6;
+  --text-subtle-color: #5E718C;
+  --text-disabled-color: #65758B;
+  --text-placeholder-color: #8292A9;
+
+  --text-inverse-color: #101A2D;
+  --text-light-color: #F8FAFD;
+  --text-dark-color: #101A2D;
+
+  --text-link-color: #70B8FF;
+  --text-link-hover-color: #A8D5FF;
+  --text-highlight-color: #C5A3FF;
+  --text-selection-color: #263E61;
+
+  /* -------------------------------------
+     BORDERS & OUTLINES
+  ------------------------------------- */
+
+  --border-color: #283A57;
+  --border-primary-color: #354A68;
+  --border-secondary-color: #283A57;
+  --border-muted-color: #202E45;
+  --border-strong-color: #536782;
+  --border-light-color: #20314E;
+  --border-dark-color: #AAB8CC;
+
+  --border-hover-color: #536782;
+  --border-focus-color: #4BA6FF;
+  --border-active-color: #70B8FF;
+  --border-disabled-color: #263852;
+
+  --outline-color: #4BA6FF;
+  --divider-color: #283A57;
+  --separator-color: #283A57;
+
+  /* -------------------------------------
+     STATUS COLORS
+  ------------------------------------- */
+
+  /* Success */
+  --success-color: #45D49A;
+  --success-bg-color: #163B32;
+  --success-border-color: #28664F;
+  --success-text-color: #8BE5BC;
+
+  /* Warning */
+  --warning-color: #F5B94F;
+  --warning-bg-color: #3E321D;
+  --warning-border-color: #73572A;
+  --warning-text-color: #F9D28A;
+
+  /* Danger */
+  --danger-color: #FF6978;
+  --danger-bg-color: #41252E;
+  --danger-border-color: #753A48;
+  --danger-text-color: #FFA3AC;
+
+  /* Error aliases */
+  --error-color: var(--danger-color);
+  --error-bg-color: var(--danger-bg-color);
+  --error-border-color: var(--danger-border-color);
+  --error-text-color: var(--danger-text-color);
+
+  /* Information */
+  --info-color: #70B8FF;
+  --info-bg-color: #193653;
+  --info-border-color: #315C83;
+  --info-text-color: #A8D5FF;
+
+  /* -------------------------------------
+     BUTTONS
+  ------------------------------------- */
+
+  --button-bg-color: var(--primary-color);
+  --button-text-color: #101A2D;
+  --button-hover-bg-color: var(--primary-hover-color);
+  --button-active-bg-color: var(--primary-active-color);
+  --button-disabled-bg-color: #35445A;
+  --button-disabled-text-color: #8292A9;
+
+  --button-secondary-bg-color: #382456;
+  --button-secondary-text-color: #D4BCFF;
+  --button-secondary-hover-bg-color: #49306D;
+
+  --button-outline-bg-color: transparent;
+  --button-outline-text-color: #70B8FF;
+  --button-outline-border-color: #4BA6FF;
+
+  /* -------------------------------------
+     INPUTS & FORMS
+  ------------------------------------- */
+
+  --input-bg-color: #15223A;
+  --input-text-color: #E1E9F5;
+  --input-placeholder-color: #8292A9;
+  --input-border-color: #354A68;
+  --input-hover-border-color: #536782;
+  --input-focus-border-color: #4BA6FF;
+  --input-disabled-bg-color: #202E45;
+
+  --checkbox-bg-color: #15223A;
+  --checkbox-border-color: #536782;
+  --checkbox-checked-bg-color: #4BA6FF;
+  --checkbox-checked-color: #101A2D;
+
+  --radio-color: #4BA6FF;
+  --switch-bg-color: #354A68;
+  --switch-active-bg-color: #4BA6FF;
+
+  --selection-bg-color: #263E61;
+  --selection-text-color: #A8D5FF;
+
+  --focus-color: #4BA6FF;
+  --focus-ring-color: rgba(75, 166, 255, 0.25);
+
+  /* -------------------------------------
+     NAVIGATION
+  ------------------------------------- */
+
+  --navbar-bg-color: #15223A;
+  --navbar-text-color: #E1E9F5;
+  --navbar-border-color: #283A57;
+
+  --sidebar-bg-color: #15223A;
+  --sidebar-text-color: #BCC9DB;
+  --sidebar-muted-color: #8292A9;
+  --sidebar-border-color: #283A57;
+
+  --sidebar-item-hover-color: #20314E;
+  --sidebar-item-active-bg-color: #1D3658;
+  --sidebar-item-active-color: #70B8FF;
+
+  --menu-bg-color: #17243B;
+  --menu-text-color: #E1E9F5;
+  --menu-hover-color: #20314E;
+
+  --dropdown-bg-color: #17243B;
+  --dropdown-border-color: #354A68;
+  --dropdown-hover-color: #20314E;
+
+  /* -------------------------------------
+     MODALS & POPOVERS
+  ------------------------------------- */
+
+  --modal-bg-color: #17243B;
+  --modal-text-color: #E1E9F5;
+  --modal-border-color: #354A68;
+  --modal-overlay-color: rgba(0, 0, 0, 0.72);
+
+  --popup-bg-color: #17243B;
+  --popup-border-color: #354A68;
+
+  --tooltip-bg-color: #E1E9F5;
+  --tooltip-text-color: #101A2D;
+
+  --popover-bg-color: #17243B;
+  --popover-text-color: #E1E9F5;
+  --popover-border-color: #354A68;
+
+  /* -------------------------------------
+     TABLES & LISTS
+  ------------------------------------- */
+
+  --table-bg-color: #17243B;
+  --table-header-bg-color: #1D2C47;
+  --table-header-text-color: #BCC9DB;
+  --table-row-bg-color: #17243B;
+  --table-row-hover-color: #1B2B46;
+  --table-row-active-color: #1D3658;
+  --table-border-color: #283A57;
+  --table-text-color: #E1E9F5;
+
+  --list-bg-color: #17243B;
+  --list-hover-color: #20314E;
+  --list-border-color: #283A57;
+
+  --badge-bg-color: #263852;
+  --badge-text-color: #BCC9DB;
+
+  /* -------------------------------------
+     ICONS & LINKS
+  ------------------------------------- */
+
+  --icon-color: #94A5BD;
+  --icon-muted-color: #65758B;
+  --icon-hover-color: #E1E9F5;
+  --icon-active-color: #70B8FF;
+  --icon-disabled-color: #536782;
+
+  --link-color: #70B8FF;
+  --link-hover-color: #A8D5FF;
+  --link-visited-color: #C5A3FF;
+
+  /* -------------------------------------
+     SCROLLBAR
+  ------------------------------------- */
+
+  --scrollbar-color: #354A68;
+  --scrollbar-hover-color: #536782;
+  --scrollbar-track-color: #15223A;
+
+  /* -------------------------------------
+     PROGRESS & LOADING
+  ------------------------------------- */
+
+  --progress-bg-color: #283A57;
+  --progress-fill-color: #4BA6FF;
+
+  --skeleton-bg-color: #263852;
+  --skeleton-highlight-color: #354A68;
+
+  /* -------------------------------------
+     CODE & HIGHLIGHTS
+  ------------------------------------- */
+
+  --code-bg-color: #15223A;
+  --code-text-color: #DCE7F5;
+
+  --highlight-bg-color: #382456;
+  --highlight-text-color: #D4BCFF;
+
+  /* -------------------------------------
+     SHADOWS
+  ------------------------------------- */
+
+  --shadow-color: rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.20);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.30);
+
+   --accent-color: #B184FF;
+  --accent-hover-color: #C5A3FF;
+  --accent-active-color: #A060F8;
+  --accent-light-color: #382456;
+  --accent-dark-color: #D4BCFF;
+  --accent-bg-color: #382456;
+  --accent-text-color: #D4BCFF;
+  --accent-border-color: #65468E;
+  --accent-muted-color: #8060AD;
+
+
+
+  /* Text decoration */
+  --text-decoration-color: #70B8FF;
+  --text-emphasis-color: #B184FF;
+  --text-underline-color: #70B8FF;
+  --text-strikethrough-color: #788BA6;
+
+  /* Browser controls */
+  --caret-color: #70B8FF;
+  --accent-control-color: #4BA6FF;
+  --range-track-color: #354A68;
+  --range-thumb-color: #4BA6FF;
+  --range-active-color: #B184FF;
+
+  /* Additional borders */
+  --ring-color: #4BA6FF;
+  --ring-offset-color: #101A2D;
+  --column-rule-color: #283A57;
+
+  /* Notifications */
+  --notification-bg-color: #17243B;
+  --notification-text-color: #E1E9F5;
+  --notification-border-color: #354A68;
+  --notification-dot-color: #FF6978;
+
+  /* Avatars */
+  --avatar-bg-color: #193D64;
+  --avatar-text-color: #70B8FF;
+  --avatar-border-color: #354A68;
+
+  /* File upload */
+  --upload-bg-color: #15223A;
+  --upload-hover-bg-color: #1D3658;
+  --upload-border-color: #536782;
+  --upload-active-border-color: #4BA6FF;
+
+  /* Charts and graphs */
+  --chart-primary-color: #4BA6FF;
+  --chart-secondary-color: #B184FF;
+  --chart-tertiary-color: #38BDF8;
+  --chart-success-color: #45D49A;
+  --chart-warning-color: #F5B94F;
+  --chart-danger-color: #FF6978;
+  --chart-grid-color: #283A57;
+  --chart-label-color: #94A5BD;
+
+  /* Miscellaneous */
+  --print-color: #F8FAFD;
+  --watermark-color: #788BA6;
+  --placeholder-bg-color: #263852;
+  --drag-indicator-color: #4BA6FF;
+  --resize-handle-color: #536782;
+  
+  
+  
+  --gradient-primary: linear-gradient(
+    135deg,
+    #4BA6FF 0%,
+    #B184FF 100%
+  );
+
+  --gradient-primary-hover: linear-gradient(
+    135deg,
+    #70B8FF 0%,
+    #C5A3FF 100%
+  );
+
+  --gradient-accent: linear-gradient(
+    135deg,
+    #B184FF 0%,
+    #8060AD 100%
+  );
+
+  --gradient-background: linear-gradient(
+    135deg,
+    #101A2D 0%,
+    #17243B 100%
+  );
+
+  --gradient-card: linear-gradient(
+    145deg,
+    #17243B 0%,
+    #1D2C46 100%
+  );
+
+  --gradient-soft: linear-gradient(
+    135deg,
+    #193D64 0%,
+    #382456 100%
+  );
+
+  --gradient-success: linear-gradient(135deg, #249C70, #45D49A);
+  --gradient-warning: linear-gradient(135deg, #C78A27, #F5B94F);
+  --gradient-danger: linear-gradient(135deg, #C83D50, #FF6978);
+  --gradient-info: linear-gradient(135deg, #3098F8, #70B8FF);
+}

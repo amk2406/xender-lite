@@ -54,6 +54,7 @@
     "cache": "github:amk2406/cache",
     "chokidar": "^5.0.0",
     "ejs": "^7.0.2",
+    "engine.io": "^6.6.13",
     "express": "^5.2.1",
     "file-json-db": "^1.4.0",
     "fs-extra": "^11.4.1",

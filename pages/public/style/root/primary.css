@@ -15,7 +15,7 @@
   --primary-color: #3098F8;
   --primary-hover-color: #1878F8;
   --primary-active-color: #1268DC;
-  --primary-light-color: #E8F3FF;
+  --primary-light: #5e9ee2;
   --primary-dark-color: #0755B5;
 
   --secondary-color: #A060F8;
@@ -25,7 +25,8 @@
   --secondary-dark-color: #6726B5;
 
   --accent-color: #A060F8;
-  --accent-hover-color: #8745E0;
+  --accent-hover: #8745E0;
+  --accent-active: #9563d6;
   --accent-light-color: #F3EAFE;
   --accent-dark-color: #6726B5;
 
@@ -303,7 +304,7 @@
   --code-bg-color: #F1F5FA;
   --code-text-color: #26334D;
 
-  --highlight-bg-color: #F3EAFE;
+  --highlight-color: #F3EAFE;
   --highlight-text-color: #7136C5;
 
   /* -------------------------------------
@@ -311,6 +312,7 @@
   ------------------------------------- */
 
   --shadow-color: rgba(16, 26, 56, 0.10);
+  --shadow-xs: 0 1px 2px rgba(16, 26, 56, 0.05);
   --shadow-sm: 0 1px 3px rgba(16, 26, 56, 0.06);
   --shadow-md: 0 4px 12px rgba(16, 26, 56, 0.08);
   --shadow-lg: 0 12px 32px rgba(16, 26, 56, 0.12);
@@ -392,6 +394,9 @@
     135deg,
     #1878F8 0%,
     #8745E0 100%
+  );
+  --gradient-brand: linear-gradient(
+    110deg, #1878F8 0%, #4656de 48%, #7136C5 100%
   );
 
   /* Accent gradients */

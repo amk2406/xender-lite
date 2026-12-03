@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="../../public/style/font-icon/css/all.min.css" rel="stylesheet">
-        <link href="../../public/style/root/colored.css" rel="stylesheet">
+        <link href="../../public/style/root/primary.css" rel="stylesheet">
         <title>Xender Lite</title>
         <style>
+            @keyframes pageIn {
+                from { opacity: 0; transform: translateY(8px); }
+                to   { opacity: 1; transform: translateY(0); }
+            }
             * {
                 scroll-behavior: smooth;
                 scrollbar-width: thin;
@@ -14,16 +18,21 @@
                 margin: 0; padding: 0;
                 box-sizing: border-box;
             }
+            html, body {
+                height: 100%;
+                overflow: hidden;      /* body doesn't scroll; main-content does */
+            }
 
             body{
-                padding: 10px;
+                padding: 7px;
                 background: var(--bg-color);
+                color: var(--text-color);
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
                 align-items: center;
-                height: 100%;
-                font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                height: 100vh;
+                font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, Helvetica, Arial, 'Segoe UI', Roboto, sans-serif;
             }
 
             .gen-head{
@@ -36,9 +45,18 @@
                 background-color: var(--surface-color);
                 border-radius: 0.5rem;
                 box-shadow: var(--shadow-sm);
-                position: static;
+                position: sticky;
                 top: 0;
                 transition: 0.3s cubic-bezier(0.72, 0.35, 0.20, 0.69);
+            }
+
+            .gen-head.scrolled {
+                box-shadow: var(--shadow-xs);
+                background-color: transparent;
+                backdrop-filter: blur(5px);
+            }
+            .gen-head.scrolled:hover {
+                box-shadow: none;
             }
 
             .gen-head:hover {
@@ -58,13 +76,13 @@
                 display: flex;
                 flex-direction: row;
                 padding: 5px;
-                gap: 5px;
+                gap: 4px;
                 justify-content: space-between;
                 align-items: center;
             }
 
             .gen-head .gen-nav .nav-link{
-                padding: 4px 8px;
+                padding: 4px 7px;
                 border-radius: 0.4rem;
                 margin: 3px;
                 width: fit-content;
@@ -86,8 +104,16 @@
                 background: var(--primary-light);
                 transition: 0.27s cubic-bezier(0.58, 0.00, 0.41, 0.78)
             }
+            .gen-nav .nav-link .nav-con{
+                padding: 3px;
+                height: 24px;
+                width: 24px;
+            }
 
-            .main-content{
+            .main-content {
+                flex: 1;               /* fill remaining space under header */
+                overflow-y: auto;      /* scroll inside here */
+                min-height: 0;
                 position: relative;
                 padding: 5px;
                 background-color: var(--bg-primary);
@@ -96,33 +122,72 @@
                 width: 100%;
                 margin-top: 3px;
                 height: 100%;
+                scroll-behavior: smooth;
+                animation: pageIn 0.3s;
+            }
+            
+            @media (max-width: 760px) {
+                
+                .gen-head .gen-nav .nav-link{
+                    font-size: 14px;
+                }
+            }
+            @media (max-width: 650px) {
+                .gen-head {
+                    flex-direction: column;
+                    align-items: normal;
+                }
+                .gen-head .gen-nav{
+                    margin-inline: 3px;
+                    padding-bottom: 0;
+                }
+            }
+            @media (max-width: 430px) {
+                .gen-head .gen-nav .nav-link{
+                    flex-direction: column;
+                    padding: 5px;
+                }
+            }
+            @media (max-width: 330px) {
+                .gen-head {
+                    padding: 5px;
+                }
+                .gen-head .gen-nav{
+                    margin-inline: 0;
+                    padding-bottom: 0;
+                }
+                .gen-head .gen-nav .nav-link{
+                    padding: 3px;
+                    font-size: small;
+                }
             }
         </style>
+        <script src="../../public/script/include-html.js"></script>
     </head>
     <body>
 
         <header id="gen-head" class="gen-head">
             <h1 class="gen-title" id="gen-title">Xender Lite</h1>
             <nav class="gen-nav" id="gen-nav">
-                <span class="gen-link nav-link active" id="nav-link">
+                <span class="gen-link nav-link active" onk tabindex="0" data-page="home" id="nav-link-home">
                     <i class="nav-con">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                     </i>
                     <p class="nav-text">Home</p>
                 </span>
-                <span class="gen-link nav-link" id="nav-link">
+                <span class="gen-link nav-link" tabindex="0"  data-page="files" id="nav-link-files">
                     <i class="nav-con">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                     </i>
                     <p class="nav-text">Files</p>
                 </span>
-                <span class="gen-link nav-link" id="nav-link">
+                <span class="gen-link nav-link" tabindex="0" data-page="devices" id="nav-link-devices">
                     <i class="nav-con">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </i>
                     <p class="nav-text">Devices</p>
                 </span>
-                <span class="gen-link nav-link" id="nav-link">
+                <span class="gen-link nav-link" tabindex="0"  data-page="settings" id="nav-link-settings">
                     <i class="nav-con">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <circle cx="12" cy="12" r="3"/>
                             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0
@@ -138,29 +203,214 @@
                 </span>
             </nav>
         </header>
-
         <main id="main-content" class="main-content">
+            <include-html loading="  " src="http://localhost:5000" id="include-tag">
+                
+                <div class="inc-error" slot="error">
+                    <div class="inc-error__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="40" height="40"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8"  x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    </div>
 
+                    <h2 class="inc-error__title">Couldn’t load content</h2>
+                    <p class="inc-error__message">
+                        Something went wrong while fetching this section.
+                        Check your connection and try again.
+                    </p>
+
+                    <button class="inc-error__retry" type="button" data-inc-retry>
+                        <svg viewBox="0 0 24 24" width="16" height="16"
+                            fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="23 4 23 10 17 10"/>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                        </svg>
+                        Retry
+                    </button>
+                </div>
+                <div slot="loading">
+                    <span></span>
+                </div>
+
+                <style>
+                .inc-error {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                    min-height: 220px;
+                    padding: 32px 16px;
+                    text-align: center;
+                    color: var(--text-color, #e6e6e6);
+                    animation: incErrorIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                }
+
+                .inc-error__icon {
+                    color: #ff5c5c;
+                    filter: drop-shadow(0 0 6px rgba(255, 92, 92, 0.35));
+                }
+
+                .inc-error__title {
+                    margin: 0;
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    letter-spacing: 0.01em;
+                }
+
+                .inc-error__message {
+                    margin: 0;
+                    max-width: 36ch;
+                    font-size: 0.9rem;
+                    line-height: 1.5;
+                    opacity: 0.75;
+                }
+
+                .inc-error__retry {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    margin-top: 6px;
+                    padding: 8px 16px;
+                    font: inherit;
+                    font-size: 0.9rem;
+                    font-weight: 500;
+                    color: var(--text-color, #fff);
+                    background: var(--highlight-color, #3a3a3a);
+                    border: 1px solid transparent;
+                    border-radius: 0.4rem;
+                    cursor: pointer;
+                    transition: 0.25s cubic-bezier(0.58, 0, 0.42, 1);
+                }
+
+                .inc-error__retry:hover {
+                    background: var(--primary-light, #4a4a4a);
+                    border-color: var(--accent-active, #6c8cff);
+                    transform: translateY(-1px);
+                    box-shadow: var(--shadow-sm, 0 2px 6px rgba(0,0,0,0.2));
+                }
+
+                .inc-error__retry:active {
+                    transform: translateY(0);
+                }
+
+                .inc-error__retry:focus-visible {
+                    outline: 2px solid var(--accent-active, #6c8cff);
+                    outline-offset: 2px;
+                }
+
+                @keyframes incErrorIn {
+                    from { opacity: 0; transform: scale(0.96); }
+                    to   { opacity: 1; transform: scale(1); }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .inc-error { animation: none; }
+                    .inc-error__retry { transition: none; }
+                }
+                </style>
+                <script>
+                    // Wire up the Retry button: find the nearest <include-html> ancestor
+                    // and re-trigger its load by re-setting the src attribute.
+                    (function () {
+                        const btn = document.currentScript?.previousElementSibling?.querySelector?.('[data-inc-retry]')
+                                || document.querySelector('.inc-error [data-inc-retry]');
+                        if (!btn) return;
+
+                        btn.addEventListener('click', (e) => {
+                        const host = e.target.closest('include-html');
+                        if (host) {
+                            const src = host.getAttribute('src');
+                            if (src) host.setAttribute('src', src); // re-trigger load()
+                        } else {
+                            // Fallback: reload the page if the partial was fetched standalone
+                            location.reload();
+                        }
+                        });
+                    })();
+                </script>
+
+            </include-html>
         </main>
 
         <script>
-            function RenderBody(content) {document.body.innerHTML = content;}
-            function AddBodyPart(content) {
-                const lasthtml = document.body.innerHTML;
-                document.body.innerHTML = lasthtml + content;
-            }
-            function AddPartToElement(content, id) {
-                const elemnt = $(id) || document.body
-                document.body.innerHTML = elemnt + content
-            }
-            function RerenderElement(content, id) {
-                const elemnt = $(id) || document.body
-                elemnt.innerHTML = content
+            const $id  = (id) => document.getElementById(id);
+            const $$ = (sel) => document.querySelector(sel);
+            const $allClass = (tag) => document.querySelectorAll(tag)
+
+            const maincontent = $id('main-content')
+
+            const includetag = $id('include-tag')
+
+            const hometab = $id('nav-link-home')
+            const filestab = $id('nav-link-files')
+            const devicestab = $id('nav-link-devices')
+            const settingstab = $id('nav-link-settings')
+            
+            const navlinks = $allClass('.nav-link')
+
+            navlinks.forEach((link) =>{
+                link.addEventListener('click', e =>{
+                    const page = 'src/'+link.dataset.page+'.html';
+                    navlinks.forEach(l=> l.classList.remove('active'));
+                    link.classList.remove('active');
+                    link.classList.add('active');
+                    includetag.setAttribute('src', page) = page
+                    console.log(includetag)
+                })
+            })
+
+            
+            function RenderContent(content, id = 'main-content') {
+                const el = $id(id);
+                if (el) el.innerHTML = content;
             }
 
-            const $ = (id) => {return document.getElementById(id)};
+            function AddContent(content, id = 'main-content') {
+                const el = $id(id);
+                if (el) el.insertAdjacentHTML('beforeend', content);
+            }
+            
+        </script>
 
-            const $$ = (classq) => {return document.querySelector(classq)};
+        <script>
+            /**
+             * Toggles the `.scrolled` class on the header based on scroll position.
+             * - When scrolled down past a threshold → shadow removed
+             * - When back at top → shadow restored
+             */
+            function handleHeaderShadow() {
+                const header = document.getElementById('gen-head');
+                if (!header) return;
+
+                const main = document.getElementById('main-content');
+                const scrollPos = (main && main.scrollTop) || window.scrollY || 0;
+
+                // Threshold = e.g. 10% of the visible screen height
+                const threshold = window.innerHeight * 0.1;
+
+                // Also handles window resizing (recalculates each scroll)
+                header.classList.toggle('scrolled', scrollPos > threshold);
+            }
+            
+
+            // Attach listeners
+            function initHeaderShadow() {
+                const main = document.getElementById('main-content');
+
+                // Listen on the scrollable element(s)
+                if (main) main.addEventListener('scroll', handleHeaderShadow, { passive: true });
+                window.addEventListener('scroll', handleHeaderShadow, { passive: true });
+
+                // Run once on load in case page is already scrolled (e.g. refresh)
+                handleHeaderShadow();
+            }
+            document.addEventListener('DOMContentLoaded', initHeaderShadow);
         </script>
     </body>
 </html>

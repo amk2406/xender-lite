@@ -203,10 +203,15 @@
                 </span>
             </nav>
         </header>
+        <include-html src="/src/home.html" id="include-tag">
+  <div slot="error">❌ Could not load this page</div>
+</include-html>
         <main id="main-content" class="main-content">
-            <include-html loading="  " src="http://localhost:5000" id="include-tag">
+            <include-html src="http://localhost:5000" id="include-tag">
                 
-                <div class="inc-error" slot="error">
+                
+
+                <!--<div class="inc-error" slot="error" role="alert" aria-live="assertive">
                     <div class="inc-error__icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="40" height="40"
                         fill="none" stroke="currentColor" stroke-width="2"
@@ -232,10 +237,7 @@
                         </svg>
                         Retry
                     </button>
-                </div>
-                <div slot="loading">
-                    <span></span>
-                </div>
+                </div>-->
 
                 <style>
                 .inc-error {

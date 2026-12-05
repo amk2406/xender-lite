@@ -1,5 +1,4 @@
 class IncludeHtml extends HTMLElement {
-    // Shared cache for all instances
     static cache = new Map();
 
     static get observedAttributes() {
@@ -7,77 +6,66 @@ class IncludeHtml extends HTMLElement {
     }
 
     connectedCallback() {
-        this.load();
+        if (!this._loadToken) this.load();   // avoid double-load with attributeChangedCallback
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
-        if (oldValue !== newValue && name === 'src') {
+        if (oldValue !== newValue && name === 'src' && this.isConnected) {
             this.load();
         }
     }
 
-    getContent(type) {
-        // 1. Try slot first (read from a preserved reference, see _slotContent)
-        const slotContent = this._slotContent?.[type];
-        if (slotContent) {
-            return slotContent;
-        }
-        // 2. Fall back to attribute
-        const attrContent = this.getAttribute(type);
-        if (attrContent) {
-            return attrContent;
-        }
-        // 3. Default
-        if (type === 'loading') {
-            return 'Loading...';
-        }
-        if (type === 'error') {
-            return `<div style="color:red;">Failed to load content</div>`;
-        }
-        return '';
-    }
-
-    // Capture slotted content BEFORE we overwrite innerHTML
     _captureSlots() {
-        if (this._slotContent) return; // already captured
+        if (this._slotContent) return;
         this._slotContent = {};
         for (const type of ['loading', 'error']) {
             const el = this.querySelector(`[slot="${type}"]`);
-            console.log(el)
-            if (el) {
-                this._slotContent[type] = el.innerHTML;
-            }
+            if (el) this._slotContent[type] = el.innerHTML;
         }
+    }
+
+    getContent(type) {
+        // 1. Captured slot content (survives innerHTML overwrite)
+        const slotContent = this._slotContent?.[type];
+        if (slotContent) return slotContent;
+
+        // 2. Attribute
+        const attrContent = this.getAttribute(type);
+        if (attrContent) return attrContent;
+
+        // 3. Defaults
+        if (type === 'loading') return 'Loading...';
+        if (type === 'error')   return `<div style="color:red;">Failed to load content</div>`;
+        return '';
     }
 
     async load() {
         const src = this.getAttribute('src');
         if (!src) return;
 
-        // Capture slotted content first, then show loading state
-        this._captureSlots();
+        const token = (this._loadToken = (this._loadToken || 0) + 1);
+
+        this._captureSlots();                       // ← capture BEFORE overwrite
         this.innerHTML = this.getContent('loading');
 
         try {
             let html;
 
-            // Check cache first (fixed: use the `src` variable, not the string 'src')
             if (IncludeHtml.cache.has(src)) {
                 html = IncludeHtml.cache.get(src);
             } else {
                 const response = await fetch(src);
                 if (!response.ok) {
-                    // Throw a tagged error so the catch block knows it already dispatched
                     const err = new Error(`HTTP Error: ${response.status}`);
                     err.alreadyDispatched = true;
                     err.status = response.status;
                     throw err;
                 }
                 html = await response.text();
-
-                // Save to cache
                 IncludeHtml.cache.set(src, html);
             }
+
+            if (token !== this._loadToken) return;   // stale → discard
 
             this.innerHTML = html;
             this.dispatchEvent(new CustomEvent('include-html-loaded', {
@@ -85,7 +73,8 @@ class IncludeHtml extends HTMLElement {
                 bubbles: true
             }));
         } catch (error) {
-            // Only dispatch once (HTTP errors already dispatched above)
+            if (token !== this._loadToken) return;   // stale → discard (fixes double error)
+
             if (!error.alreadyDispatched) {
                 this.dispatchEvent(new CustomEvent('include-html-error', {
                     detail: {

